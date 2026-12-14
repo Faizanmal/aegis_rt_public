@@ -1,0 +1,10 @@
+{
+  "run_id": "fd08b914db7648e6b776a9e8238b2459",
+  "original_run_id": "68a4bc7e732e418abe585475c99c038c",
+  "scenario": "incorrect_response",
+  "variant": "system_sync",
+  "created_utc": "2026-12-14T18:53:28.191405+00:00",
+  "outcome": "REPRODUCED",
+  "status": "PASS",
+  "original_preserved": true
+}

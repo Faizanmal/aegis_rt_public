@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "builds": {
+    "system_sync": {
+      "command": [
+        "qcc",
+        "-Vgcc_ntox86_64",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-o",
+        "[LOCAL_BUILD_PATH]\\systems\\industrial_demo\\2ce821e40b5b\\control_sensor_sample\\system_sync",
+        "[LOCAL_BUILD_PATH]\\systems\\industrial_demo\\2ce821e40b5b\\control_sensor_sample\\system.c"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "system_worker": {
+      "command": [
+        "qcc",
+        "-Vgcc_ntox86_64",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-DWORKER_VARIANT",
+        "-o",
+        "[LOCAL_BUILD_PATH]\\systems\\industrial_demo\\2ce821e40b5b\\control_sensor_sample\\system_worker",
+        "[LOCAL_BUILD_PATH]\\systems\\industrial_demo\\2ce821e40b5b\\control_sensor_sample\\system.c"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "binary_sha256": {
+    "system_sync": "4b43c212fc7b50821733fd54ebbc85483960e5c4cf8535490c315e3e45306799",
+    "system_worker": "39cfd36d12154f41c9ebf930d09a46a1001e9f4a7810ee66ebeb511a71da4076"
+  }
+}

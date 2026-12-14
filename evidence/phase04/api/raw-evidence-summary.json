@@ -1,0 +1,90 @@
+{
+  "origin": "qnx-phase01",
+  "run_id": "68a4bc7e732e418abe585475c99c038c",
+  "system_sha256": "2ce821e40b5bb3a25a50ce1b81d3f48ef14b8108bf1b1b64d6ca6c6b29d37397",
+  "interface_id": "control_sensor_sample",
+  "target": {
+    "sysname": "QNX",
+    "release": "8.0.0",
+    "uname": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"
+  },
+  "binary_sha256": {
+    "system_sync": "4b43c212fc7b50821733fd54ebbc85483960e5c4cf8535490c315e3e45306799",
+    "system_worker": "39cfd36d12154f41c9ebf930d09a46a1001e9f4a7810ee66ebeb511a71da4076"
+  },
+  "repeats": 3,
+  "invocations": [
+    {
+      "variant": "system_sync",
+      "scenario": "normal",
+      "repeat": 1,
+      "exit": 0
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "normal",
+      "repeat": 1,
+      "exit": 0
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "exit": 0
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "exit": 0
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "normal",
+      "repeat": 2,
+      "exit": 0
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "normal",
+      "repeat": 2,
+      "exit": 0
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 2,
+      "exit": 0
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "incorrect_response",
+      "repeat": 2,
+      "exit": 0
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "normal",
+      "repeat": 3,
+      "exit": 0
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "normal",
+      "repeat": 3,
+      "exit": 0
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 3,
+      "exit": 0
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "incorrect_response",
+      "repeat": 3,
+      "exit": 0
+    }
+  ]
+}

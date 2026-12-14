@@ -1,0 +1,274 @@
+{
+  "outcome": "COMPARED",
+  "baseline_run_id": "68a4bc7e732e418abe585475c99c038c",
+  "current_run_id": "7aca7f3a7d5042b496340296d62784ea",
+  "compatibility": {
+    "system_id": "industrial_demo",
+    "interface_id": "control_sensor_sample",
+    "target_arch": "x86_64",
+    "contract_schema_version": 2,
+    "interface_semantics": [
+      "qnx_sync_msg",
+      "u32",
+      "return_error",
+      "never",
+      "single_attempt",
+      "return_error",
+      "echo_request",
+      "control",
+      "sensor_acquisition"
+    ],
+    "service_semantics": [
+      [
+        "actuator_command",
+        "actuator",
+        "critical"
+      ],
+      [
+        "control",
+        "control",
+        "critical"
+      ],
+      [
+        "diagnostics",
+        "diagnostics",
+        "noncritical"
+      ],
+      [
+        "sensor_acquisition",
+        "sensor",
+        "noncritical"
+      ]
+    ],
+    "dependencies": [
+      [
+        "control",
+        "diagnostics",
+        "control_diagnostics"
+      ],
+      [
+        "control",
+        "sensor_acquisition",
+        "control_sensor_sample"
+      ]
+    ],
+    "runtime_release": "8.0.0",
+    "scenarios": [
+      "incorrect_response",
+      "normal"
+    ],
+    "variants": [
+      "system_sync",
+      "system_worker"
+    ],
+    "repeats": 3,
+    "build_config": {
+      "system_sync": [
+        "qcc",
+        "-Vgcc_ntox86_64",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-o",
+        "<binary>",
+        "<generated-system.c>"
+      ],
+      "system_worker": [
+        "qcc",
+        "-Vgcc_ntox86_64",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-DWORKER_VARIANT",
+        "-o",
+        "<binary>",
+        "<generated-system.c>"
+      ]
+    },
+    "contract_digest": "2ce821e40b5bb3a25a50ce1b81d3f48ef14b8108bf1b1b64d6ca6c6b29d37397"
+  },
+  "scenario_changes": [
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "FAIL",
+      "contract_verdict_current": "FAIL",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 2,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "FAIL",
+      "contract_verdict_current": "FAIL",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 3,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "FAIL",
+      "contract_verdict_current": "FAIL",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "normal",
+      "repeat": 1,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "PASS",
+      "contract_verdict_current": "PASS",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "normal",
+      "repeat": 2,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "PASS",
+      "contract_verdict_current": "PASS",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "normal",
+      "repeat": 3,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "PASS",
+      "contract_verdict_current": "PASS",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "FAIL",
+      "contract_verdict_current": "FAIL",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "incorrect_response",
+      "repeat": 2,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "FAIL",
+      "contract_verdict_current": "FAIL",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "incorrect_response",
+      "repeat": 3,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "FAIL",
+      "contract_verdict_current": "FAIL",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "normal",
+      "repeat": 1,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "PASS",
+      "contract_verdict_current": "PASS",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "normal",
+      "repeat": 2,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "PASS",
+      "contract_verdict_current": "PASS",
+      "change": "unchanged"
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "normal",
+      "repeat": 3,
+      "baseline": "PASS",
+      "current": "PASS",
+      "contract_verdict_baseline": "PASS",
+      "contract_verdict_current": "PASS",
+      "change": "unchanged"
+    }
+  ],
+  "timing": {
+    "system_sync.blocking_ns": {
+      "baseline_median": 70769,
+      "current_median": 45616,
+      "change_percent": -35.54239850782122,
+      "threshold_exceeded": false
+    },
+    "system_sync.response_ns": {
+      "baseline_median": 263710,
+      "current_median": 113350,
+      "change_percent": -57.01717796063858,
+      "threshold_exceeded": false
+    },
+    "system_sync.age_ns": {
+      "baseline_median": 16525,
+      "current_median": 12862,
+      "change_percent": -22.16641452344932,
+      "threshold_exceeded": false
+    },
+    "system_worker.blocking_ns": {
+      "baseline_median": 245039,
+      "current_median": 659496,
+      "change_percent": 169.1391982500745,
+      "threshold_exceeded": true
+    },
+    "system_worker.response_ns": {
+      "baseline_median": 398607,
+      "current_median": 797578,
+      "change_percent": 100.09131801498718,
+      "threshold_exceeded": true
+    },
+    "system_worker.age_ns": {
+      "baseline_median": 19829,
+      "current_median": 29561,
+      "change_percent": 49.07963084371375,
+      "threshold_exceeded": true
+    }
+  },
+  "coverage": {
+    "baseline_rows": 12,
+    "current_rows": 12,
+    "baseline_expected_rows": 12,
+    "current_expected_rows": 12,
+    "baseline_matrix_complete": true,
+    "current_matrix_complete": true,
+    "complete": true
+  },
+  "selection_delta": {
+    "baseline_only_scenarios": [],
+    "current_only_scenarios": [],
+    "baseline_only_variants": [],
+    "current_only_variants": []
+  },
+  "evidence_status": "COMPLETE",
+  "threshold_percent": 20,
+  "limitations": [
+    "Observed timing deltas are descriptive and are not statistical significance claims."
+  ]
+}

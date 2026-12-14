@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "service", "interface", "timing", "timeout", "retry", "fallback", "verification"],
+  "properties": {
+    "version": {"const": 1},
+    "service": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "request", "response"],
+      "properties": {
+        "operation": {"const": "echo"},
+        "request": {"const": {"value": "u32"}},
+        "response": {"const": {"value": "u32", "sample_ns": "monotonic_ns_u64"}}
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blocking_budget_ms", "response_deadline_ms", "max_age_ms"],
+      "properties": {
+        "blocking_budget_ms": {"$ref": "#/$defs/ms"},
+        "response_deadline_ms": {"$ref": "#/$defs/ms"},
+        "max_age_ms": {"$ref": "#/$defs/ms"}
+      }
+    },
+    "timeout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["after_ms", "states"],
+      "properties": {
+        "after_ms": {"$ref": "#/$defs/ms"},
+        "states": {"const": ["SEND", "REPLY"]}
+      }
+    },
+    "retry": {"const": {"policy": "never"}},
+    "fallback": {"const": {"policy": "return_error"}},
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarios", "request_value", "reply_delay_ms"],
+      "properties": {
+        "scenarios": {
+          "const": ["normal", "no_receive", "delayed_reply", "unavailable", "timeout"]
+        },
+        "request_value": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "reply_delay_ms": {"$ref": "#/$defs/ms"}
+      }
+    }
+  },
+  "$defs": {"ms": {"type": "integer", "minimum": 1, "maximum": 10000}}
+}

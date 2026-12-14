@@ -1,0 +1,25 @@
+{
+  "interface_id": "control_sensor_sample",
+  "candidate_count": 2,
+  "candidates": [
+    {
+      "configuration": {
+        "response_deadline_ms": 10
+      },
+      "result": "VALIDATED_NOT_EXECUTED",
+      "contract_digest": "1019f37ac85247e679f545dca7889d0d722a4543e49dc70e049cd3a0dbd9874a",
+      "rejection_reasons": []
+    },
+    {
+      "configuration": {
+        "response_deadline_ms": 20
+      },
+      "result": "VALIDATED_NOT_EXECUTED",
+      "contract_digest": "8c722e8f3549784eb3e315dd4406bcb8e515f330c69fad4c178e5377ba9c272f",
+      "rejection_reasons": []
+    }
+  ],
+  "ranking": null,
+  "ranking_reason": "No QNX measurements exist for unexecuted candidates; metrics are not invented.",
+  "execution_policy": "Candidates are not executed automatically; native run submission is a separate bounded action."
+}

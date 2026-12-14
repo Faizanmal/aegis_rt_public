@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "service": "phase00_echo",
+  "interface": {
+    "operation": "echo",
+    "request": {"value": "u32"},
+    "response": {"value": "u32", "sample_ns": "monotonic_ns_u64"}
+  },
+  "timing": {"blocking_budget_ms": 500, "response_deadline_ms": 300, "max_age_ms": 200},
+  "timeout": {"after_ms": 150, "states": ["SEND", "REPLY"]},
+  "retry": {"policy": "never"},
+  "fallback": {"policy": "return_error"},
+  "verification": {
+    "scenarios": ["normal", "no_receive", "delayed_reply", "unavailable", "timeout"],
+    "request_value": 42,
+    "reply_delay_ms": 700
+  }
+}

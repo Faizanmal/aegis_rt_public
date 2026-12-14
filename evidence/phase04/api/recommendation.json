@@ -1,0 +1,85 @@
+{
+  "outcome": "RECOMMENDED_WITHIN_OBSERVED_EVIDENCE",
+  "recommendation": "system_sync",
+  "objective": "response_latency",
+  "applicable_contract": {
+    "system_id": "industrial_demo",
+    "interface_id": "control_sensor_sample",
+    "contract_digest": "2ce821e40b5bb3a25a50ce1b81d3f48ef14b8108bf1b1b64d6ca6c6b29d37397",
+    "run_id": "68a4bc7e732e418abe585475c99c038c"
+  },
+  "supporting_run_ids": [
+    "68a4bc7e732e418abe585475c99c038c"
+  ],
+  "candidates": {
+    "system_sync": {
+      "eligible": true,
+      "contract_satisfied": true,
+      "incorrect_response_detected": true,
+      "sample_count": 3,
+      "fault_sample_count": 3,
+      "metrics": {
+        "blocking_ns": {
+          "count": 3,
+          "min": 59490,
+          "median": 70769,
+          "max": 99866,
+          "range": 40376
+        },
+        "response_ns": {
+          "count": 3,
+          "min": 130513,
+          "median": 263710,
+          "max": 335417,
+          "range": 204904
+        },
+        "age_ns": {
+          "count": 3,
+          "min": 16174,
+          "median": 16525,
+          "max": 19137,
+          "range": 2963
+        }
+      },
+      "rejection_reasons": [],
+      "selected_for_objective": "response_latency"
+    },
+    "system_worker": {
+      "eligible": true,
+      "contract_satisfied": true,
+      "incorrect_response_detected": true,
+      "sample_count": 3,
+      "fault_sample_count": 3,
+      "metrics": {
+        "blocking_ns": {
+          "count": 3,
+          "min": 182777,
+          "median": 245039,
+          "max": 248676,
+          "range": 65899
+        },
+        "response_ns": {
+          "count": 3,
+          "min": 330944,
+          "median": 398607,
+          "max": 460860,
+          "range": 129916
+        },
+        "age_ns": {
+          "count": 3,
+          "min": 19099,
+          "median": 19829,
+          "max": 19911,
+          "range": 812
+        }
+      },
+      "rejection_reasons": []
+    }
+  },
+  "rejected_alternatives": [],
+  "limitations": [
+    "QNX VirtualBox observations are not physical hard real-time guarantees.",
+    "Recommendations apply only to this contract digest, target metadata, and observed samples.",
+    "Timing summaries are descriptive; no statistical significance is claimed."
+  ]
+}

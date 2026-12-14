@@ -1,0 +1,104 @@
+{
+  "sanitized_copy": true,
+  "source_checkpoint": "675ee0e65b96182642bf8ee3c6cc94a73eec174e",
+  "run_id": "68a2c691cc92479fa62f827c055c8d79",
+  "system_sha256": "771b784e1895abe236f5b13a4180487f3c8d864885bb241031f1ea365e2893cd",
+  "interface_id": "control_sensor_sample",
+  "target": {
+    "sysname": "QNX",
+    "release": "8.0.0",
+    "architecture": "x86_64"
+  },
+  "repeats": 1,
+  "scenarios": [
+    "normal",
+    "incorrect_response"
+  ],
+  "variants": [
+    "system_sync",
+    "system_worker"
+  ],
+  "invocations": [
+    {
+      "variant": "system_sync",
+      "scenario": "normal",
+      "repeat": 1,
+      "exit": 0
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "normal",
+      "repeat": 1,
+      "exit": 0
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "exit": 0
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "exit": 0
+    }
+  ],
+  "binary_sha256": {
+    "system_sync": "c374e9244760e04f1cd8bfdf8a36185c1fe8abf3b089d830c9a791f83171d823",
+    "system_worker": "624ad614455734e83cdc9040f5e86868737e742a14de2dcd900286418f089d28"
+  },
+  "generated_source_sha256": "d0ed75f79b7b4d6aaf5b37304e1f1eabdf86ec6d1c263e1f3f7c28770c04953b",
+  "scenario_results": [
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "test_result": "PASS",
+      "reason": "intentional response violation detected from target evidence",
+      "blocking_ns": 51424,
+      "response_ns": 153362,
+      "age_ns": 17639
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "test_result": "PASS",
+      "reason": "intentional response violation detected from target evidence",
+      "blocking_ns": 574542,
+      "response_ns": 660034,
+      "age_ns": 71969
+    },
+    {
+      "variant": "system_sync",
+      "scenario": "normal",
+      "repeat": 1,
+      "verdict": "PASS",
+      "test_result": "PASS",
+      "reason": "response and runtime contract checks passed",
+      "blocking_ns": 102299,
+      "response_ns": 219210,
+      "age_ns": 17379
+    },
+    {
+      "variant": "system_worker",
+      "scenario": "normal",
+      "repeat": 1,
+      "verdict": "PASS",
+      "test_result": "PASS",
+      "reason": "response and runtime contract checks passed",
+      "blocking_ns": 237612,
+      "response_ns": 311931,
+      "age_ns": 21501
+    }
+  ],
+  "independent_result": "PASS",
+  "evidence_complete": true,
+  "target_cleanup": {
+    "exit": 0,
+    "result": "PASS"
+  }
+}
