@@ -1,0 +1,219 @@
+{
+  "system_id": "industrial_demo",
+  "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+  "requirements": [
+    {
+      "requirement_id": "REQ:industrial_demo:services:sensor_acquisition",
+      "contract_path": "$.services[sensor_acquisition]",
+      "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+      "generated_artifacts": [
+        "plan.json",
+        "system.c",
+        "system_sync",
+        "system_worker"
+      ],
+      "scenario_ids": [
+        "incorrect_response",
+        "normal"
+      ],
+      "native_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "independent_verdicts": {
+        "7aca7f3a7d5042b496340296d62784ea": "PASS"
+      },
+      "counterexample_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "recommendation_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "support_status": "SUPPORTED",
+      "evidence_status": "VERIFIED",
+      "status": "SUPPORTED_VERIFIED"
+    },
+    {
+      "requirement_id": "REQ:industrial_demo:services:control",
+      "contract_path": "$.services[control]",
+      "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+      "generated_artifacts": [
+        "plan.json",
+        "system.c",
+        "system_sync",
+        "system_worker"
+      ],
+      "scenario_ids": [
+        "incorrect_response",
+        "normal"
+      ],
+      "native_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "independent_verdicts": {
+        "7aca7f3a7d5042b496340296d62784ea": "PASS"
+      },
+      "counterexample_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "recommendation_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "support_status": "SUPPORTED",
+      "evidence_status": "VERIFIED",
+      "status": "SUPPORTED_VERIFIED"
+    },
+    {
+      "requirement_id": "REQ:industrial_demo:services:diagnostics",
+      "contract_path": "$.services[diagnostics]",
+      "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+      "generated_artifacts": [],
+      "scenario_ids": [],
+      "native_run_ids": [],
+      "independent_verdicts": {},
+      "counterexample_run_ids": [],
+      "recommendation_run_ids": [],
+      "support_status": "SUPPORTED",
+      "evidence_status": "UNTESTED",
+      "status": "SUPPORTED_UNTESTED"
+    },
+    {
+      "requirement_id": "REQ:industrial_demo:services:actuator_command",
+      "contract_path": "$.services[actuator_command]",
+      "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+      "generated_artifacts": [],
+      "scenario_ids": [],
+      "native_run_ids": [],
+      "independent_verdicts": {},
+      "counterexample_run_ids": [],
+      "recommendation_run_ids": [],
+      "support_status": "SUPPORTED",
+      "evidence_status": "UNTESTED",
+      "status": "SUPPORTED_UNTESTED"
+    },
+    {
+      "requirement_id": "REQ:industrial_demo:interfaces:control_sensor_sample",
+      "contract_path": "$.interfaces[control_sensor_sample]",
+      "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+      "generated_artifacts": [
+        "plan.json",
+        "system.c",
+        "system_sync",
+        "system_worker"
+      ],
+      "scenario_ids": [
+        "incorrect_response",
+        "normal"
+      ],
+      "native_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "independent_verdicts": {
+        "7aca7f3a7d5042b496340296d62784ea": "PASS"
+      },
+      "counterexample_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "recommendation_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "support_status": "SUPPORTED",
+      "evidence_status": "VERIFIED",
+      "status": "SUPPORTED_VERIFIED"
+    },
+    {
+      "requirement_id": "REQ:industrial_demo:interfaces:control_diagnostics",
+      "contract_path": "$.interfaces[control_diagnostics]",
+      "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+      "generated_artifacts": [],
+      "scenario_ids": [],
+      "native_run_ids": [],
+      "independent_verdicts": {},
+      "counterexample_run_ids": [],
+      "recommendation_run_ids": [],
+      "support_status": "SUPPORTED",
+      "evidence_status": "UNTESTED",
+      "status": "SUPPORTED_UNTESTED"
+    },
+    {
+      "requirement_id": "REQ:industrial_demo:dependencies:control_sensor_sample",
+      "contract_path": "$.dependencies[control_sensor_sample]",
+      "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+      "generated_artifacts": [
+        "plan.json",
+        "system.c",
+        "system_sync",
+        "system_worker"
+      ],
+      "scenario_ids": [
+        "incorrect_response",
+        "normal"
+      ],
+      "native_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "independent_verdicts": {
+        "7aca7f3a7d5042b496340296d62784ea": "PASS"
+      },
+      "counterexample_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "recommendation_run_ids": [
+        "7aca7f3a7d5042b496340296d62784ea"
+      ],
+      "support_status": "SUPPORTED",
+      "evidence_status": "VERIFIED",
+      "status": "SUPPORTED_VERIFIED"
+    },
+    {
+      "requirement_id": "REQ:industrial_demo:dependencies:control_diagnostics",
+      "contract_path": "$.dependencies[control_diagnostics]",
+      "digest": "30df34dda7e792cb3159f516ee01dfb90370d7726ff5e9e8c69d6fc880bb4376",
+      "generated_artifacts": [],
+      "scenario_ids": [],
+      "native_run_ids": [],
+      "independent_verdicts": {},
+      "counterexample_run_ids": [],
+      "recommendation_run_ids": [],
+      "support_status": "SUPPORTED",
+      "evidence_status": "UNTESTED",
+      "status": "SUPPORTED_UNTESTED"
+    }
+  ],
+  "recommendations": {
+    "7aca7f3a7d5042b496340296d62784ea": {
+      "outcome": "BOTH_CANDIDATES_ACCEPTABLE",
+      "recommendation": null
+    }
+  },
+  "untested_requirement_ids": [
+    "REQ:industrial_demo:services:diagnostics",
+    "REQ:industrial_demo:services:actuator_command",
+    "REQ:industrial_demo:interfaces:control_diagnostics",
+    "REQ:industrial_demo:dependencies:control_diagnostics"
+  ],
+  "unsupported_requirements": [
+    {
+      "requirement_id": "UNSUPPORTED:transport:non_qnx_sync_msg",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "requirement_id": "UNSUPPORTED:message:non_u32_echo",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "requirement_id": "UNSUPPORTED:ipc:asynchronous",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "requirement_id": "UNSUPPORTED:verification:undeclared_scenario",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "requirement_id": "UNSUPPORTED:policy:retry_or_fallback",
+      "status": "UNSUPPORTED"
+    }
+  ],
+  "limitations": [
+    "Traceability covers the supported v2 contract entities and available local run records."
+  ]
+}

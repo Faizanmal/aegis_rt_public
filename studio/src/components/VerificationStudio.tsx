@@ -11,8 +11,8 @@ function eventValue(evidence: RawEvidence | undefined, row: VerificationReport['
   return eventsByRun(evidence, row.variant, row.scenario, row.repeat).find((event) => event.event === eventName)?.data;
 }
 
-export function VerificationStudio({ run, report, evidence, spec, onOpenTimeline, onOpenCounterexample }: {
-  run?: RunSummary; report?: VerificationReport; evidence?: RawEvidence; spec?: SystemSpec;
+export function VerificationStudio({ run, report, evidence, spec, onOpenTimeline, onOpenCounterexample, publicDemo = false }: {
+  run?: RunSummary; report?: VerificationReport; evidence?: RawEvidence; spec?: SystemSpec; publicDemo?: boolean;
   onOpenTimeline: () => void; onOpenCounterexample: () => void;
 }) {
   const [scenarioFilter, setScenarioFilter] = useState('all');
@@ -28,7 +28,8 @@ export function VerificationStudio({ run, report, evidence, spec, onOpenTimeline
   const detections = results.filter((row) => row.scenario === 'incorrect_response' && row.test_result === 'PASS').length;
   const outcomeKind = report?.result === 'PASS' ? 'verified' : report?.result === 'FAIL' ? 'defect' : 'incomplete';
   return <div className="workspace-page">
-    <PageTitle eyebrow="INDEPENDENT VERIFICATION" title="Verification studio" description="Structured results from the backend checker. Expected fault detection is a passing test with a negative contract verdict." actions={run && <div className="run-context"><span>Run</span><code>{run.run_id}</code><StatusPill status={report?.result ?? run.status} /></div>} />
+    <PageTitle eyebrow="INDEPENDENT VERIFICATION" title="Verification studio" description={publicDemo ? 'Recorded verifier summary from the sanitized native run. A negative contract verdict on the deliberate fault is an expected passing test.' : 'Structured results from the backend checker. Expected fault detection is a passing test with a negative contract verdict.'} actions={run && <div className="run-context"><span>{publicDemo ? 'Recorded run' : 'Run'}</span><code>{run.run_id}</code><StatusPill status={report?.result ?? run.status} /></div>} />
+    {publicDemo && <div className="connection-banner" role="status">The Phase 05 summary retains measurements and verdicts but omits raw event values. The separate Phase 04 counterexample view contains the 42-to-43 event trace.</div>}
     {!report && <EmptyState title="No verification report selected" detail="Select a completed native run in Evidence Studio or Native Lab. Missing evidence is never treated as a pass." />}
     {report && <>
       <div className={`verification-banner ${outcomeKind}`}><div className="verification-banner-icon">{outcomeKind === 'verified' ? <ShieldCheck size={22} /> : outcomeKind === 'defect' ? <ShieldAlert size={22} /> : <CircleHelp size={22} />}</div><div><div className="verification-banner-title"><strong>{report.result}</strong><span>{outcomeKind === 'verified' ? 'The checker verified the declared experiment.' : outcomeKind === 'defect' ? 'The checker found an unexpected contract failure.' : 'The evidence cannot support a complete pass.'}</span></div><p>{report.evidence_complete ? 'Evidence complete' : 'Evidence incomplete'}{report.target_provenance ? ` · ${report.target_provenance.release} · ${report.target_provenance.uname.includes('x86_64') ? 'x86_64' : 'target architecture not confirmed'}` : ' · target provenance unavailable'}{run ? ` · ${formatDate(run.created_utc)}` : ''}</p></div><div className="verification-banner-actions"><button className="text-button" onClick={onOpenTimeline}>Inspect event timeline</button>{report.counterexample && <button className="text-button" onClick={onOpenCounterexample}>Open counterexample</button>}</div></div>
@@ -37,7 +38,7 @@ export function VerificationStudio({ run, report, evidence, spec, onOpenTimeline
         {filtered.length ? <div className="table-wrap"><table><thead><tr><th>Scenario</th><th>Variant</th><th>Verdict</th><th>Test outcome</th><th>Expected</th><th>Observed</th><th>Blocking</th><th>Response</th><th>Details</th></tr></thead><tbody>{filtered.map((row, index) => {
           const requestValue = eventValue(nativeEvidence, row, 'send_start') ?? eventValue(nativeEvidence, row, 'received');
           const observed = eventValue(nativeEvidence, row, 'response_received');
-          const expected = requestValue ?? (row.scenario === 'normal' ? 42 : 42);
+          const expected = requestValue ?? (publicDemo ? undefined : 42);
           const successfulNegative = row.scenario === 'incorrect_response' && row.test_result === 'PASS';
           return <tr key={`${row.variant}-${row.scenario}-${row.repeat}-${index}`}><td><Badge tone={row.scenario === 'incorrect_response' ? 'warning' : 'neutral'}>{row.scenario}</Badge><small className="table-subline">repeat {row.repeat}</small></td><td><code>{row.variant}</code></td><td><StatusPill status={row.verdict} /></td><td>{successfulNegative ? <Badge tone="supported">Expected violation detected</Badge> : <Badge tone={row.test_result === 'PASS' ? 'supported' : 'danger'}>{row.test_result}</Badge>}</td><td>{expected ?? 'Not present in evidence'}</td><td>{observed ?? 'Not present in evidence'}</td><td>{formatNs(row.blocking_ns)}</td><td>{formatNs(row.response_ns)}</td><td>{row.reason}</td></tr>;
         })}</tbody></table></div> : <div className="history-empty">No scenario records match these filters.</div>}

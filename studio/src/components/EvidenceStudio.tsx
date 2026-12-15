@@ -6,9 +6,9 @@ import type { RunSummary, SystemSpec, VerificationReport } from '../types';
 import { formatDate } from '../format';
 import { Badge, Button, EmptyState, InlineError, Loading, PageTitle, Panel, StatusPill } from './ui';
 
-export function EvidenceStudio({ systemId, activeRunId, activeRun, spec, report, onSelectRun, onOpenTimeline, onOpenCounterexample }: {
+export function EvidenceStudio({ systemId, activeRunId, activeRun, spec, report, onSelectRun, onOpenTimeline, onOpenCounterexample, publicDemo = false }: {
   systemId?: string; activeRunId?: string; activeRun?: RunSummary; spec?: SystemSpec; report?: VerificationReport;
-  onSelectRun: (id: string) => void; onOpenTimeline: () => void; onOpenCounterexample: () => void;
+  onSelectRun: (id: string) => void; onOpenTimeline: () => void; onOpenCounterexample: () => void; publicDemo?: boolean;
 }) {
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -17,7 +17,7 @@ export function EvidenceStudio({ systemId, activeRunId, activeRun, spec, report,
   const exportEvidence = async () => {
     if (!activeRunId) return;
     setExporting(true); setExportError(null);
-    try { downloadBlob(await api.export(activeRunId), `aegis-${activeRunId}.zip`); }
+    try { downloadBlob(await api.export(activeRunId), `aegis-${activeRunId}.${publicDemo ? 'json' : 'zip'}`); }
     catch (error) { setExportError(error instanceof Error ? error.message : 'Evidence export failed.'); }
     finally { setExporting(false); }
   };
@@ -26,7 +26,7 @@ export function EvidenceStudio({ systemId, activeRunId, activeRun, spec, report,
     <PageTitle eyebrow="EVIDENCE / PROVENANCE" title="Evidence studio" description="Inspect persisted run provenance and derived results. Raw evidence and reports are separate immutable artifacts." actions={<>
       {activeRunId && <Button onClick={onOpenTimeline}><FileSearch size={14} /> Event timeline</Button>}
       {activeRun?.has_counterexample && <Button onClick={onOpenCounterexample}>Counterexample <ArrowRight size={14} /></Button>}
-      <Button variant="primary" disabled={!activeRunId || exporting} onClick={() => void exportEvidence()}><Archive size={15} /> {exporting ? 'Preparing export…' : 'Export evidence ZIP'}</Button>
+      <Button variant="primary" disabled={!activeRunId || exporting} onClick={() => void exportEvidence()}><Archive size={15} /> {exporting ? 'Preparing export…' : publicDemo ? 'Download sanitized evidence JSON' : 'Export evidence ZIP'}</Button>
     </>} />
     {exportError && <InlineError message={exportError} />}
     <div className="evidence-layout">

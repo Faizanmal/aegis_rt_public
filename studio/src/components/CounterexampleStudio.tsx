@@ -12,15 +12,16 @@ function CliReproduction({ cex }: { cex: Counterexample }) {
   return <div className="reproduction-box"><div><span>REPRODUCTION · CLI</span><CopyButton value={command} label="Copy command" /></div><code>{command}</code><p>The replay compiles and runs both implementation variants with all scenarios declared by the contract. A new native run ID is created; this saved counterexample remains unchanged.</p></div>;
 }
 
-export function CounterexampleStudio({ run, onReproduce, canReproduce, busy }: {
-  run?: RunSummary; onReproduce: (newRunId: string) => void; canReproduce: boolean; busy: boolean;
+export function CounterexampleStudio({ run, onReproduce, canReproduce, busy, publicDemo = false }: {
+  run?: RunSummary; onReproduce: (newRunId: string) => void; canReproduce: boolean; busy: boolean; publicDemo?: boolean;
 }) {
   const query = useQuery({ queryKey: ['counterexample', run?.run_id], queryFn: () => api.counterexample(run!.run_id), enabled: Boolean(run?.has_counterexample) });
   const cex = query.data;
   const reproduction = useMutation({ mutationFn: () => api.reproduce(run!.run_id), onSuccess: result => onReproduce(result.run_id) });
   const reproductionStatus = useQuery({ queryKey: ['reproduction', reproduction.data?.run_id], queryFn: () => api.reproduction(reproduction.data!.run_id), enabled: Boolean(reproduction.data?.run_id), refetchInterval: query => ['PENDING', 'RUNNING'].includes((query.state.data as { status?: string } | undefined)?.status ?? '') ? 1500 : false });
   return <div className="workspace-page">
-    <PageTitle eyebrow="REPRODUCIBLE FAILURE / NATIVE EVIDENCE" title="Counterexample studio" description="Evidence-based reproduction of an observed native contract violation. No symbolic exploration or minimization is claimed." actions={cex && <Button variant="primary" onClick={() => reproduction.mutate()} disabled={!canReproduce || busy || reproduction.isPending}><Play size={15} /> Reproduce this failure</Button>} />
+    <PageTitle eyebrow="REPRODUCIBLE FAILURE / NATIVE EVIDENCE" title="Counterexample studio" description={publicDemo ? 'Inspect a recorded native contract violation and its original event trace. No fresh target execution occurs here.' : 'Evidence-based reproduction of an observed native contract violation. No symbolic exploration or minimization is claimed.'} actions={cex && !publicDemo && <Button variant="primary" onClick={() => reproduction.mutate()} disabled={!canReproduce || busy || reproduction.isPending}><Play size={15} /> Reproduce this failure</Button>} />
+    {publicDemo && cex && <div className="connection-banner" role="status">Recorded failure trace from Phase 04 run 68a4bc7e732e418abe585475c99c038c. Reproduction requires a local QNX SDK and target.</div>}
     {reproduction.isError && <InlineError message={reproduction.error instanceof Error ? reproduction.error.message : 'Reproduction could not be submitted.'} onRetry={() => reproduction.mutate()} />}
     {reproductionStatus.data && <div role="status" className="counterexample-alert"><div><div className="eyebrow">NEW NATIVE RUN · {reproductionStatus.data.outcome}</div><strong>Original evidence preserved</strong><span>Run {reproductionStatus.data.run_id}</span></div><Badge tone={reproductionStatus.data.outcome === 'REPRODUCED' ? 'danger' : 'neutral'}>{reproductionStatus.data.outcome}</Badge></div>}
     {!run && <EmptyState title="Select a run with a detected violation" detail="Open a run from Native Lab or Evidence Studio to inspect its counterexample artifact." />}
@@ -35,7 +36,7 @@ export function CounterexampleStudio({ run, onReproduce, canReproduce, busy }: {
         <div className="table-wrap"><table><thead><tr><th>Event ID</th><th>Process role</th><th>Event</th><th>Value</th><th>Relative time</th><th>errno</th></tr></thead><tbody>{cex.events.map((event, index) => <tr key={`${event.event_id}-${index}`} className={/detected|response_received/i.test(event.event) ? 'violation-row' : ''}><td><code>{event.event_id}</code></td><td><Badge>{event.role} · pid {event.pid}</Badge></td><td>{event.event.replaceAll('_', ' ')}</td><td><strong>{event.data}</strong></td><td>{formatNs(event.ns - cex.events[0].ns)}</td><td>{event.errno || '—'}</td></tr>)}</tbody></table></div>
         <div className="artifact-hash-line"><span>{cex.variant} SHA-256</span><code>{cex.binary_sha256}</code><CopyButton value={cex.binary_sha256} label="Copy hash" /></div>
       </Panel>
-      <CliReproduction cex={cex} />
+      {!publicDemo && <CliReproduction cex={cex} />}
       <p className="minimization-note"><AlertTriangle size={14} /> {cex.minimization}. This artifact preserves the target trace and does not claim automatic minimization.</p>
     </>}
   </div>;

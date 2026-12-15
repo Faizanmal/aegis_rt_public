@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "system_id": "industrial_demo",
+  "services": [
+    {"id": "sensor_acquisition", "role": "sensor", "criticality": "noncritical"},
+    {"id": "control", "role": "control", "criticality": "critical"},
+    {"id": "diagnostics", "role": "diagnostics", "criticality": "noncritical"},
+    {"id": "actuator_command", "role": "actuator", "criticality": "critical"}
+  ],
+  "interfaces": [
+    {
+      "id": "control_sensor_sample",
+      "name": "sensor_sample",
+      "caller_service": "control",
+      "server_service": "sensor_acquisition",
+      "transport": "qnx_sync_msg",
+      "request": "u32",
+      "response": {"value": "u32", "sample_ns": "monotonic_ns_u64"},
+      "timing": {"blocking_budget_ms": 500, "response_deadline_ms": 300, "max_age_ms": 200},
+      "timeout_behavior": "return_error",
+      "retry_policy": "never",
+      "idempotency": "single_attempt",
+      "fallback_policy": "return_error",
+      "response_validation": "echo_request",
+      "verification": ["normal", "incorrect_response"]
+    },
+    {
+      "id": "control_diagnostics",
+      "name": "diagnostic_query",
+      "caller_service": "control",
+      "server_service": "diagnostics",
+      "transport": "qnx_sync_msg",
+      "request": "u32",
+      "response": {"value": "u32", "sample_ns": "monotonic_ns_u64"},
+      "timing": {"blocking_budget_ms": 500, "response_deadline_ms": 300, "max_age_ms": 200},
+      "timeout_behavior": "return_error",
+      "retry_policy": "never",
+      "idempotency": "single_attempt",
+      "fallback_policy": "return_error",
+      "response_validation": "echo_request",
+      "verification": ["normal", "incorrect_response"]
+    }
+  ],
+  "dependencies": [
+    {"caller_service": "control", "server_service": "sensor_acquisition", "interface_id": "control_sensor_sample"},
+    {"caller_service": "control", "server_service": "diagnostics", "interface_id": "control_diagnostics"}
+  ],
+  "verification": {"scenarios": ["normal", "incorrect_response"]}
+}

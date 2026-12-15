@@ -8,11 +8,11 @@ import { Badge, Button, DiagnosticList, InlineError, Loading, PageTitle, Panel }
 type FileName = 'system.c' | 'plan.json' | 'build-report.json';
 const FILE_ICONS = { 'system.c': FileCode2, 'plan.json': FileJson2, 'build-report.json': Braces };
 
-export function CompilerStudio({ spec, persistedDigest, interfaceId, manifest, initialFile, diagnostics, dirty, canExecute,
+export function CompilerStudio({ spec, persistedDigest, interfaceId, manifest, initialFile, diagnostics, dirty, canExecute, publicDemo = false,
   onValidate, onAnalyze, onGenerate, onBuild, busy }: {
   spec: SystemSpec; persistedDigest: string | null; interfaceId: string; manifest: Manifest | null; initialFile?: FileName; diagnostics: Diagnostic[];
   dirty: boolean; canExecute: boolean; busy: string | null;
-  onValidate: () => void; onAnalyze: () => void; onGenerate: () => void; onBuild: () => void;
+  onValidate: () => void; onAnalyze: () => void; onGenerate: () => void; onBuild: () => void; publicDemo?: boolean;
 }) {
   const [activeFile, setActiveFile] = useState<FileName>('system.c');
   useEffect(() => { if (initialFile) setActiveFile(initialFile); }, [initialFile]);
@@ -21,7 +21,7 @@ export function CompilerStudio({ spec, persistedDigest, interfaceId, manifest, i
     queryFn: () => api.artifact(spec.system_id, interfaceId, activeFile), enabled: hasGenerated });
   const buildArtifact = useQuery({ queryKey: ['artifact', spec.system_id, interfaceId, 'build-report.json'],
     queryFn: () => api.artifact(spec.system_id, interfaceId, 'build-report.json'),
-    enabled: hasGenerated && activeFile !== 'build-report.json' });
+    enabled: hasGenerated && activeFile !== 'build-report.json' && !publicDemo });
   const buildReportArtifact = activeFile === 'build-report.json' ? artifact.data : buildArtifact.data;
   const buildReport = safeJson(buildReportArtifact?.content) as { binary_sha256?: Record<string, string> } | null;
   const variants = manifest?.variants ?? ['system_sync', 'system_worker'];
@@ -31,12 +31,13 @@ export function CompilerStudio({ spec, persistedDigest, interfaceId, manifest, i
     if (artifact.data?.content) downloadBlob(new Blob([artifact.data.content], { type: 'text/plain' }), `${spec.system_id}-${interfaceId}-${activeFile}`);
   };
   return <div className="workspace-page">
-    <PageTitle eyebrow="TOOLCHAIN / COMPILER" title="Compiler studio" description="Generate inspectable native artifacts from the saved system specification and trace them to a contract digest." actions={<>
+    <PageTitle eyebrow="TOOLCHAIN / COMPILER" title="Compiler studio" description={publicDemo ? 'Browse the genuine generated QNX source and verification plan from the published sanitized evidence.' : 'Generate inspectable native artifacts from the saved system specification and trace them to a contract digest.'} actions={publicDemo ? <Badge tone="neutral">RECORDED ARTIFACTS</Badge> : <>
       <Button onClick={onValidate} disabled={Boolean(busy)}><ShieldCheck size={15} /> Validate</Button>
       <Button onClick={onAnalyze} disabled={Boolean(busy)}><Braces size={15} /> Analyze</Button>
       <Button variant="secondary" onClick={onGenerate} disabled={Boolean(busy) || !canExecute}><WandSparkles size={15} /> Generate</Button>
       <Button variant="primary" onClick={onBuild} disabled={Boolean(busy) || !canExecute || !hasGenerated}><Hammer size={15} /> Build variants</Button>
     </>} />
+    {publicDemo && <div className="connection-banner" role="status">Generated source hash matches the sanitized native-run record. Building binaries requires a locally configured QNX SDK.</div>}
     {dirty && <div className="callout callout-warning"><CircleAlert size={17} /> Save or validate the current draft first. Generation uses a persisted contract version.</div>}
     {!dirty && diagnostics.some((item) => item.severity === 'error') && <div className="callout callout-danger"><CircleAlert size={17} /> Native source generation is disabled while the contract has errors.</div>}
     <div className="compiler-metadata">
@@ -48,7 +49,7 @@ export function CompilerStudio({ spec, persistedDigest, interfaceId, manifest, i
     <div className="compiler-grid">
       <Panel className="artifact-tree" title="Generated artifacts" subtitle={hasGenerated ? 'Deterministic · contract-linked' : 'Generate from a saved valid contract'}>
         <div className="artifact-group-label">SOURCE & MANIFEST</div>
-        {(['system.c', 'plan.json', 'build-report.json'] as FileName[]).map((file) => {
+        {(['system.c', 'plan.json', ...(!publicDemo ? ['build-report.json' as const] : [])] as FileName[]).map((file) => {
           const Icon = FILE_ICONS[file];
           return <button key={file} className={`artifact-file ${activeFile === file ? 'active' : ''}`} disabled={!hasGenerated || (file === 'build-report.json' && !binaries.system_sync)} onClick={() => setActiveFile(file)}>
             <Icon size={15} /><span>{file}</span><span className="file-state">{activeFile === file && artifact.isLoading ? 'Loading' : file === 'build-report.json' && !binaries.system_sync ? 'Not built' : 'Inspect'}</span>

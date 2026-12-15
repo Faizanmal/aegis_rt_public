@@ -1,0 +1,38 @@
+{
+  "sanitized_copy": true,
+  "source_checkpoint": "675ee0e65b96182642bf8ee3c6cc94a73eec174e",
+  "run_id": "1c9022e0db444577b75fcb7b91b558b8",
+  "original_run_id": "68a2c691cc92479fa62f827c055c8d79",
+  "scenario": "incorrect_response",
+  "variant": "system_sync",
+  "target": {
+    "sysname": "QNX",
+    "release": "8.0.0",
+    "architecture": "x86_64"
+  },
+  "repeat": 1,
+  "binary_sha256": {
+    "system_sync": "c374e9244760e04f1cd8bfdf8a36185c1fe8abf3b089d830c9a791f83171d823",
+    "system_worker": "624ad614455734e83cdc9040f5e86868737e742a14de2dcd900286418f089d28"
+  },
+  "independent_result": "PASS",
+  "scenario_results": [
+    {
+      "variant": "system_sync",
+      "scenario": "incorrect_response",
+      "repeat": 1,
+      "verdict": "FAIL",
+      "test_result": "PASS",
+      "reason": "intentional response violation detected from target evidence",
+      "blocking_ns": 49149,
+      "response_ns": 130425,
+      "age_ns": 16197
+    }
+  ],
+  "outcome": "REPRODUCED",
+  "original_preserved": true,
+  "target_cleanup": {
+    "exit": 0,
+    "result": "PASS"
+  }
+}

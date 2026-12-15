@@ -78,8 +78,8 @@ function ArchitectureCanvas({ spec, selectedService, selectedInterface, onSelect
   </div>;
 }
 
-function InterfaceInspector({ item, services, onUpdate }: {
-  item: ContractInterface; services: Service[]; onUpdate: (value: ContractInterface) => void;
+function InterfaceInspector({ item, services, onUpdate, readOnly = false }: {
+  item: ContractInterface; services: Service[]; onUpdate: (value: ContractInterface) => void; readOnly?: boolean;
 }) {
   const caller = services.find((service) => service.id === item.caller_service);
   const server = services.find((service) => service.id === item.server_service);
@@ -88,14 +88,14 @@ function InterfaceInspector({ item, services, onUpdate }: {
   return <div className="inspector-body">
     <div className="inspector-kicker">Synchronous QNX Msg</div>
     <h3>{item.id}</h3>
-    <div className="field-row"><label htmlFor="iface-name">Interface name</label><input id="iface-name" value={item.name} onChange={(e) => onUpdate({ ...item, name: slug(e.target.value) || item.name })} /></div>
-    <div className="field-row"><label htmlFor="iface-caller">Caller service</label><select id="iface-caller" value={item.caller_service} onChange={(e) => onUpdate({ ...item, caller_service: e.target.value })}>{services.map((service) => <option key={service.id}>{service.id}</option>)}</select></div>
-    <div className="field-row"><label htmlFor="iface-server">Server service</label><select id="iface-server" value={item.server_service} onChange={(e) => onUpdate({ ...item, server_service: e.target.value })}>{services.map((service) => <option key={service.id}>{service.id}</option>)}</select></div>
+    <div className="field-row"><label htmlFor="iface-name">Interface name</label><input id="iface-name" value={item.name} readOnly={readOnly} onChange={(e) => onUpdate({ ...item, name: slug(e.target.value) || item.name })} /></div>
+    <div className="field-row"><label htmlFor="iface-caller">Caller service</label><select id="iface-caller" value={item.caller_service} disabled={readOnly} onChange={(e) => onUpdate({ ...item, caller_service: e.target.value })}>{services.map((service) => <option key={service.id}>{service.id}</option>)}</select></div>
+    <div className="field-row"><label htmlFor="iface-server">Server service</label><select id="iface-server" value={item.server_service} disabled={readOnly} onChange={(e) => onUpdate({ ...item, server_service: e.target.value })}>{services.map((service) => <option key={service.id}>{service.id}</option>)}</select></div>
     <div className="divider" />
     <div className="inspector-kicker">Timing contract <Badge tone="supported">Supported</Badge></div>
-    <div className="field-row"><label htmlFor="deadline">Response deadline <span>ms</span></label><input id="deadline" type="number" min="1" max="10000" value={item.timing.response_deadline_ms} onChange={(e) => setTiming('response_deadline_ms', Number(e.target.value))} /></div>
-    <div className="field-row"><label htmlFor="blocking">Blocking budget <span>ms</span></label><input id="blocking" type="number" min="1" max="10000" value={item.timing.blocking_budget_ms} onChange={(e) => setTiming('blocking_budget_ms', Number(e.target.value))} /></div>
-    <div className="field-row"><label htmlFor="age">Maximum sample age <span>ms</span></label><input id="age" type="number" min="1" max="10000" value={item.timing.max_age_ms} onChange={(e) => setTiming('max_age_ms', Number(e.target.value))} /></div>
+    <div className="field-row"><label htmlFor="deadline">Response deadline <span>ms</span></label><input id="deadline" type="number" min="1" max="10000" value={item.timing.response_deadline_ms} disabled={readOnly} onChange={(e) => setTiming('response_deadline_ms', Number(e.target.value))} /></div>
+    <div className="field-row"><label htmlFor="blocking">Blocking budget <span>ms</span></label><input id="blocking" type="number" min="1" max="10000" value={item.timing.blocking_budget_ms} disabled={readOnly} onChange={(e) => setTiming('blocking_budget_ms', Number(e.target.value))} /></div>
+    <div className="field-row"><label htmlFor="age">Maximum sample age <span>ms</span></label><input id="age" type="number" min="1" max="10000" value={item.timing.max_age_ms} disabled={readOnly} onChange={(e) => setTiming('max_age_ms', Number(e.target.value))} /></div>
     <div className="divider" />
     <div className="inspector-kicker">Message contract</div>
     <div className="contract-line"><span>Request</span><code>u32</code></div>
@@ -107,18 +107,18 @@ function InterfaceInspector({ item, services, onUpdate }: {
   </div>;
 }
 
-function ServiceInspector({ service, onUpdate }: { service: Service; onUpdate: (value: Service) => void }) {
+function ServiceInspector({ service, onUpdate, readOnly = false }: { service: Service; onUpdate: (value: Service) => void; readOnly?: boolean }) {
   return <div className="inspector-body">
     <div className="inspector-kicker">Service · stable identifier</div><h3>{service.id}</h3>
-    <div className="field-row"><label htmlFor="service-role">Role</label><select id="service-role" value={service.role} onChange={(e) => onUpdate({ ...service, role: e.target.value as Service['role'] })}>{['sensor', 'control', 'diagnostics', 'actuator', 'generic'].map((role) => <option key={role}>{role}</option>)}</select></div>
-    <div className="field-row"><label htmlFor="service-criticality">Criticality</label><select id="service-criticality" value={service.criticality} onChange={(e) => onUpdate({ ...service, criticality: e.target.value as Service['criticality'] })}><option>critical</option><option>noncritical</option></select></div>
+    <div className="field-row"><label htmlFor="service-role">Role</label><select id="service-role" value={service.role} disabled={readOnly} onChange={(e) => onUpdate({ ...service, role: e.target.value as Service['role'] })}>{['sensor', 'control', 'diagnostics', 'actuator', 'generic'].map((role) => <option key={role}>{role}</option>)}</select></div>
+    <div className="field-row"><label htmlFor="service-criticality">Criticality</label><select id="service-criticality" value={service.criticality} disabled={readOnly} onChange={(e) => onUpdate({ ...service, criticality: e.target.value as Service['criticality'] })}><option>critical</option><option>noncritical</option></select></div>
     <p className="field-help">Identifier edits affect interface and dependency references. Edit those together in the source view.</p>
   </div>;
 }
 
-export function ArchitectureStudio({ spec, selectedInterface, onSelectInterface, onChange, onSave, dirty, busy }: {
+export function ArchitectureStudio({ spec, selectedInterface, onSelectInterface, onChange, onSave, dirty, busy, publicDemo = false }: {
   spec: SystemSpec; selectedInterface: string; onSelectInterface: (id: string) => void;
-  onChange: (spec: SystemSpec) => void; onSave: () => void; dirty: boolean; busy: boolean;
+  onChange: (spec: SystemSpec) => void; onSave: () => void; dirty: boolean; busy: boolean; publicDemo?: boolean;
 }) {
   const [selectedService, setSelectedService] = useState(spec.services[0]?.id);
   const [addingService, setAddingService] = useState(false);
@@ -159,10 +159,10 @@ export function ArchitectureStudio({ spec, selectedInterface, onSelectInterface,
   const availableToAddInterface = spec.services.length > 1;
   const serviceRelated = selected ? spec.interfaces.filter((item) => item.caller_service === selected.id || item.server_service === selected.id) : [];
   return <div className="workspace-page">
-    <PageTitle eyebrow="SYSTEM MODEL / ARCHITECTURE" title="Architecture studio" description="Explore services and the native Msg relationships defined by this system specification." actions={<><span className="saved-indicator">{dirty ? 'Unsaved draft' : 'Saved version'}</span><Button variant="primary" disabled={!dirty || busy} onClick={onSave}><Save size={15} /> Save spec version</Button></>} />
+    <PageTitle eyebrow="SYSTEM MODEL / ARCHITECTURE" title="Architecture studio" description={publicDemo ? 'Explore the read-only system topology and native Msg relationships.' : 'Explore services and the native Msg relationships defined by this system specification.'} actions={publicDemo ? <Badge>READ-ONLY SNAPSHOT</Badge> : <><span className="saved-indicator">{dirty ? 'Unsaved draft' : 'Saved version'}</span><Button variant="primary" disabled={!dirty || busy} onClick={onSave}><Save size={15} /> Save spec version</Button></>} />
     <div className="architecture-summary"><span><strong>{spec.services.length}</strong> services</span><span><strong>{spec.interfaces.length}</strong> interfaces</span><span><span className="legend-dot legend-supported" /> Supported · synchronous QNX Msg</span><span><span className="legend-dot legend-hazard" /> Potential blocking hazard</span><span className="layout-saved">Layout saved on this device</span></div>
     <div className="architecture-layout">
-      <Panel className="graph-panel" title="Service topology" subtitle="Drag to arrange · select a service or edge to inspect" action={<div className="inline-actions"><Button onClick={() => setAddingService((v) => !v)}><Plus size={14} /> Add service</Button><Button onClick={() => setAddingInterface((v) => !v)} disabled={!availableToAddInterface}><Plus size={14} /> Add interface</Button></div>}>
+      <Panel className="graph-panel" title="Service topology" subtitle="Drag to arrange · select a service or edge to inspect" action={!publicDemo && <div className="inline-actions"><Button onClick={() => setAddingService((v) => !v)}><Plus size={14} /> Add service</Button><Button onClick={() => setAddingInterface((v) => !v)} disabled={!availableToAddInterface}><Plus size={14} /> Add interface</Button></div>}>
         {(addingService || addingInterface) && <div className="add-model-bar">
           {addingService && <div className="add-model-form"><strong>New service</strong><label>Identifier<input value={serviceId} onChange={(e) => setServiceId(e.target.value)} placeholder="e.g. safety_monitor" /></label><label>Role<select value={serviceRole} onChange={(e) => setServiceRole(e.target.value as Service['role'])}>{['sensor', 'control', 'diagnostics', 'actuator', 'generic'].map((role) => <option key={role}>{role}</option>)}</select></label><Button variant="primary" onClick={addService}>Add service</Button><button className="text-button" onClick={() => setAddingService(false)}>Cancel</button></div>}
           {addingInterface && <div className="add-model-form"><strong>New supported interface</strong><label>Identifier<input value={newInterfaceId} onChange={(e) => setNewInterfaceId(e.target.value)} /></label><label>Caller<select value={newCaller} onChange={(e) => setNewCaller(e.target.value)}>{spec.services.map((s) => <option key={s.id}>{s.id}</option>)}</select></label><label>Server<select value={newServer} onChange={(e) => setNewServer(e.target.value)}>{spec.services.map((s) => <option key={s.id}>{s.id}</option>)}</select></label><Button variant="primary" onClick={addInterface}>Add Msg interface</Button><button className="text-button" onClick={() => setAddingInterface(false)}>Cancel</button></div>}
@@ -170,8 +170,8 @@ export function ArchitectureStudio({ spec, selectedInterface, onSelectInterface,
         <ReactFlowProvider><ArchitectureCanvas key={`${spec.system_id}-${spec.interfaces.map((x) => x.id).join(',')}`} spec={spec} selectedService={selectedService} selectedInterface={selectedInterface} onSelectService={(id) => { setSelectedService(id); onSelectInterface(''); }} onSelectInterface={(id) => { onSelectInterface(id); setSelectedService(''); }} /></ReactFlowProvider>
       </Panel>
       <Panel className="inspector-panel" title="Inspector" subtitle="Specification fields sync with the contract source">
-        {selectedContract ? <InterfaceInspector item={selectedContract} services={spec.services} onUpdate={updateInterface} />
-          : selected ? <><ServiceInspector service={selected} onUpdate={updateService} /><div className="inspector-related">{serviceRelated.map((item) => <button className="related-row" key={item.id} onClick={() => onSelectInterface(item.id)}><Waypoints size={13} /><span>{item.id}</span><span>{item.caller_service === selected.id ? 'outbound' : 'inbound'}</span></button>)}{serviceRelated.length === 0 && <p className="field-help">No declared communication relationships.</p>}</div></>
+        {selectedContract ? <InterfaceInspector item={selectedContract} services={spec.services} onUpdate={updateInterface} readOnly={publicDemo} />
+          : selected ? <><ServiceInspector service={selected} onUpdate={updateService} readOnly={publicDemo} /><div className="inspector-related">{serviceRelated.map((item) => <button className="related-row" key={item.id} onClick={() => onSelectInterface(item.id)}><Waypoints size={13} /><span>{item.id}</span><span>{item.caller_service === selected.id ? 'outbound' : 'inbound'}</span></button>)}{serviceRelated.length === 0 && <p className="field-help">No declared communication relationships.</p>}</div></>
             : <div className="select-hint">Select a service node or interface edge to inspect its contract.</div>}
       </Panel>
     </div>

@@ -3,13 +3,13 @@ import { useMemo, useState } from 'react';
 import type { Diagnostic, SystemSpec } from '../types';
 import { Badge, Button, DiagnosticList, PageTitle, Panel } from './ui';
 
-export function ContractStudio({ spec, interfaceId, sourceText, diagnostics, dirty, busy,
+export function ContractStudio({ spec, interfaceId, sourceText, diagnostics, dirty, busy, readOnly = false,
   onSelectInterface, onSourceText, onChange, onSourceDraft, onSave, onValidate }: {
   spec: SystemSpec; interfaceId: string; sourceText: string; diagnostics: Diagnostic[];
   dirty: boolean; busy: boolean; onSelectInterface: (id: string) => void;
   onSourceText: (value: string) => void; onChange: (next: SystemSpec) => void;
   onSourceDraft: (next: SystemSpec) => void;
-  onSave: () => void; onValidate: () => void;
+  onSave: () => void; onValidate: () => void; readOnly?: boolean;
 }) {
   const [mode, setMode] = useState<'structured' | 'source'>('structured');
   const selected = spec.interfaces.find((item) => item.id === interfaceId) ?? spec.interfaces[0];
@@ -43,7 +43,7 @@ export function ContractStudio({ spec, interfaceId, sourceText, diagnostics, dir
     }
   };
   return <div className="workspace-page">
-    <PageTitle eyebrow="SYSTEM MODEL / CONTRACTS" title="Contract studio" description="Configure timing and supported message semantics. The JSON source remains editable even when invalid." actions={<><span className="saved-indicator">{dirty ? 'Unsaved draft' : 'Saved version'}</span><Button variant="secondary" disabled={!dirty || busy} onClick={onSave}><Save size={15} /> Save version</Button><Button variant="primary" disabled={busy} onClick={onValidate}><ShieldCheck size={15} /> Validate & analyze</Button></>} />
+    <PageTitle eyebrow="SYSTEM MODEL / CONTRACTS" title="Contract studio" description={readOnly ? 'Read-only snapshot of the sanitized demonstration contract.' : 'Configure timing and supported message semantics.'} actions={<><span className="saved-indicator">{readOnly ? 'Read-only snapshot' : dirty ? 'Unsaved draft' : 'Saved version'}</span><Button variant="secondary" disabled={readOnly || !dirty || busy} onClick={onSave}><Save size={15} /> Save version</Button><Button variant="primary" disabled={readOnly || busy} onClick={onValidate}><ShieldCheck size={15} /> Validate & analyze</Button></>} />
     <div className="contract-shell">
       <Panel className="contract-index" title="Interfaces" subtitle={`${spec.interfaces.length} declared`}>
         <div className="interface-list" role="listbox" aria-label="Select communication contract">
@@ -60,14 +60,14 @@ export function ContractStudio({ spec, interfaceId, sourceText, diagnostics, dir
         </div>}>
           {mode === 'structured' && selected && <div className="contract-form-grid">
             <div className="contract-field-span"><div className="form-section-title">Communication</div></div>
-            <div className="field-row"><label htmlFor="contract-name">Name</label><input id="contract-name" value={selected.name} onChange={(e) => edit('name', e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '_'))} /></div>
+            <div className="field-row"><label htmlFor="contract-name">Name</label><input id="contract-name" value={selected.name} readOnly={readOnly} onChange={(e) => edit('name', e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '_'))} /></div>
             <div className="field-row"><label htmlFor="contract-transport">Transport</label><div className="locked-input" id="contract-transport">QNX synchronous Msg <Badge tone="supported">Implemented</Badge></div></div>
-            <div className="field-row"><label htmlFor="contract-caller">Caller</label><select id="contract-caller" value={selected.caller_service} onChange={(e) => edit('caller_service', e.target.value)}>{services.map((service) => <option key={service.id}>{service.id}</option>)}</select></div>
-            <div className="field-row"><label htmlFor="contract-server">Server</label><select id="contract-server" value={selected.server_service} onChange={(e) => edit('server_service', e.target.value)}>{services.map((service) => <option key={service.id}>{service.id}</option>)}</select></div>
+            <div className="field-row"><label htmlFor="contract-caller">Caller</label><select id="contract-caller" value={selected.caller_service} disabled={readOnly} onChange={(e) => edit('caller_service', e.target.value)}>{services.map((service) => <option key={service.id}>{service.id}</option>)}</select></div>
+            <div className="field-row"><label htmlFor="contract-server">Server</label><select id="contract-server" value={selected.server_service} disabled={readOnly} onChange={(e) => edit('server_service', e.target.value)}>{services.map((service) => <option key={service.id}>{service.id}</option>)}</select></div>
             <div className="contract-field-span"><div className="form-section-title">Timing requirements <span>Milliseconds</span></div></div>
-            <div className="field-row"><label htmlFor="contract-deadline">Response deadline</label><input id="contract-deadline" type="number" min="1" max="10000" value={selected.timing.response_deadline_ms} onChange={(e) => editTiming('response_deadline_ms', Number(e.target.value))} /></div>
-            <div className="field-row"><label htmlFor="contract-blocking">Blocking budget</label><input id="contract-blocking" type="number" min="1" max="10000" value={selected.timing.blocking_budget_ms} onChange={(e) => editTiming('blocking_budget_ms', Number(e.target.value))} /></div>
-            <div className="field-row"><label htmlFor="contract-age">Maximum sample age</label><input id="contract-age" type="number" min="1" max="10000" value={selected.timing.max_age_ms} onChange={(e) => editTiming('max_age_ms', Number(e.target.value))} /></div>
+            <div className="field-row"><label htmlFor="contract-deadline">Response deadline</label><input id="contract-deadline" type="number" min="1" max="10000" value={selected.timing.response_deadline_ms} disabled={readOnly} onChange={(e) => editTiming('response_deadline_ms', Number(e.target.value))} /></div>
+            <div className="field-row"><label htmlFor="contract-blocking">Blocking budget</label><input id="contract-blocking" type="number" min="1" max="10000" value={selected.timing.blocking_budget_ms} disabled={readOnly} onChange={(e) => editTiming('blocking_budget_ms', Number(e.target.value))} /></div>
+            <div className="field-row"><label htmlFor="contract-age">Maximum sample age</label><input id="contract-age" type="number" min="1" max="10000" value={selected.timing.max_age_ms} disabled={readOnly} onChange={(e) => editTiming('max_age_ms', Number(e.target.value))} /></div>
             <div className="contract-field-span"><div className="form-section-title">Response semantics</div></div>
             <div className="field-row"><label>Request type</label><div className="locked-input"><code>u32</code></div></div>
             <div className="field-row"><label>Expected response</label><div className="locked-input"><code>u32 echoes request</code></div></div>
@@ -84,7 +84,7 @@ export function ContractStudio({ spec, interfaceId, sourceText, diagnostics, dir
             <div className="source-editor-meta"><span><FileJson2 size={14} /> system.json</span><span>JSON · {lineCount} lines</span></div>
             <div className="source-editor">
               <pre className="line-numbers" aria-hidden="true">{Array.from({ length: lineCount }, (_, index) => index + 1).join('\n')}</pre>
-              <textarea aria-label="System specification JSON source" spellCheck={false} autoCapitalize="off" autoCorrect="off" value={sourceText} onChange={(e) => editSource(e.target.value)} />
+              <textarea aria-label="System specification JSON source" readOnly={readOnly} spellCheck={false} autoCapitalize="off" autoCorrect="off" value={sourceText} onChange={(e) => editSource(e.target.value)} />
             </div>
             {parseError && <div className="source-error" role="alert">JSON source: {parseError}</div>}
             <div className="source-editor-foot"><span>Edits remain as a local draft until saved to the backend.</span><Badge tone="neutral">No generated commands</Badge></div>

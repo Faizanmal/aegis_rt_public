@@ -1,0 +1,25 @@
+{
+  "artifacts": {
+    "system.c": "d0ed75f79b7b4d6aaf5b37304e1f1eabdf86ec6d1c263e1f3f7c28770c04953b"
+  },
+  "caller_service": "control",
+  "interface_id": "control_sensor_sample",
+  "scenarios": [
+    "normal",
+    "incorrect_response"
+  ],
+  "server_service": "sensor_acquisition",
+  "system_id": "industrial_demo",
+  "system_sha256": "771b784e1895abe236f5b13a4180487f3c8d864885bb241031f1ea365e2893cd",
+  "timing_ns": {
+    "blocking_budget": 500000000,
+    "max_age": 200000000,
+    "response_deadline": 300000000,
+    "timeout": 500000000
+  },
+  "variants": [
+    "system_sync",
+    "system_worker"
+  ],
+  "version": 1
+}
